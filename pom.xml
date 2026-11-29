@@ -73,6 +73,8 @@
   </modules>
 
   <properties>
+    <!-- Overridden at build time to the ODP release version (for example 3.3.6.7-1004). -->
+    <odp.release.version>3.3.6.7-SNAPSHOT</odp.release.version>
     <hive.version.shortname>2.3.0</hive.version.shortname>
 
     <!-- Build Properties -->
