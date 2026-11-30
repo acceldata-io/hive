@@ -115,6 +115,22 @@ public class HiveMetaStore extends ThriftHiveMetastore {
   /** MM write states. */
   public static final char MM_WRITE_OPEN = 'o', MM_WRITE_COMMITTED = 'c', MM_WRITE_ABORTED = 'a';
 
+  /**
+   * Per-connection context for the Thrift metastore server. Must be non-null:
+   * libthrift 0.24 invokes {@link ServerContext#setRemoteAddress} on it.
+   */
+  private static final class MetastoreConnectionContext implements ServerContext {
+    @Override
+    public <T> T unwrap(Class<T> iface) {
+      return null;
+    }
+
+    @Override
+    public boolean isWrapperFor(Class<?> iface) {
+      return false;
+    }
+  }
+
   static HadoopThriftAuthBridge.Server saslServer;
   private static MetastoreDelegationTokenManager delegationTokenManager;
   static boolean useSasl;
@@ -596,7 +612,10 @@ public class HiveMetaStore extends ThriftHiveMetastore {
       @Override
       public ServerContext createContext(TProtocol tProtocol, TProtocol tProtocol1) {
         Metrics.getOpenConnectionsCounter().inc();
-        return null;
+        // libthrift 0.24 (THRIFT-5774) calls ServerContext.setRemoteAddress on this
+        // return value. A null context NPEs in TThreadPoolServer and closes the
+        // client socket before any metastore RPC is processed.
+        return new MetastoreConnectionContext();
       }
 
       @Override
