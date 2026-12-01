@@ -1790,7 +1790,11 @@ public class HiveMetaStoreClient implements IMetaStoreClient, AutoCloseable {
         if (req.isSetTxnId()) {
           context = new EnvironmentContext();
           context.putToProperties(hive_metastoreConstants.TXN_ID, String.valueOf(req.getTxnId()));
-          req.setDeleteManagedDir(false);
+          // deleteManagedDir=false is a soft-delete semantic (async ACID cleaner); don't apply
+          // it to plain cascade drops or the managed dir leaks (HIVE-30284).
+          if (req.isSoftDelete()) {
+            req.setDeleteManagedDir(false);
+          }
         }
         client.drop_table_with_environment_context(dbNameWithCatalog, table.getTableName(),
             req.isDeleteData() && !isSoftDelete, context);
