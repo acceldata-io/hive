@@ -31,6 +31,7 @@ import org.apache.curator.utils.CloseableUtils;
 import org.apache.curator.utils.PathUtils;
 import org.apache.curator.utils.ZKPaths;
 import org.apache.hadoop.hive.conf.HiveConf;
+import org.apache.hadoop.hive.metastore.utils.SecurityUtils;
 import org.apache.hadoop.security.UserGroupInformation;
 import org.apache.hive.service.AbstractService;
 import org.apache.hive.service.ServiceException;
@@ -98,6 +99,15 @@ public class KillQueryZookeeperManager extends AbstractService {
       throw new ServiceException("Failed start zookeeperClient in KillQueryZookeeperManager");
     }
     try {
+      // schematool -dbType hive starts this service through the embedded CLI and never
+      // calls HiveServer2.init, which is the other place that installs the ZooKeeper JAAS
+      // config. CREATOR_ALL_ACL is rejected with InvalidACL unless this session authenticates.
+      if (UserGroupInformation.isSecurityEnabled() &&
+          HiveConf.getBoolVar(conf, HiveConf.ConfVars.HIVE_ZOOKEEPER_USE_KERBEROS)) {
+        SecurityUtils.setZookeeperClientKerberosJaasConfig(
+            HiveConf.getVar(conf, HiveConf.ConfVars.HIVE_SERVER2_KERBEROS_PRINCIPAL),
+            HiveConf.getVar(conf, HiveConf.ConfVars.HIVE_SERVER2_KERBEROS_KEYTAB));
+      }
       zooKeeperClient.start();
       try {
         zooKeeperClient.create().creatingParentsIfNeeded().withMode(CreateMode.PERSISTENT).forPath("/" + zkNameSpace);
