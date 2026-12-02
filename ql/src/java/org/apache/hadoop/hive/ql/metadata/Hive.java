@@ -698,7 +698,8 @@ public class Hive {
     req.setDeleteData(desc.isDeleteData());
     req.setCascade(desc.isCasdade());
     req.setSoftDelete(isSoftDelete);
-    // Avoid flipping the thrift isSet bit when there is no open txn (HIVE-30284).
+    // setTxnId(0) still flips the thrift isSet bit, which the per-table cascade path on the
+    // client treats as "ACID drop"; only forward a real transaction id.
     if (txnId > 0) {
       req.setTxnId(txnId);
     }
