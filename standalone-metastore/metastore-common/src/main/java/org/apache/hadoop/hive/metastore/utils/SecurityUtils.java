@@ -60,6 +60,7 @@ import javax.net.ssl.SSLSocket;
 import javax.net.ssl.TrustManagerFactory;
 import javax.security.auth.login.AppConfigurationEntry;
 import javax.security.auth.login.AppConfigurationEntry.LoginModuleControlFlag;
+import javax.security.auth.login.LoginException;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.UnknownHostException;
@@ -89,7 +90,7 @@ public class SecurityUtils {
     }
   }
 
-  public static UserGroupInformation getUGI() throws IOException {
+  public static UserGroupInformation getUGI() throws LoginException, IOException {
     String doAs = System.getenv("HADOOP_USER_NAME");
     if (doAs != null && doAs.length() > 0) {
      /*
@@ -263,8 +264,12 @@ public class SecurityUtils {
    * @throws IOException if underlying Hadoop call throws LoginException
    */
   public static String getUser() throws IOException {
-    UserGroupInformation ugi = getUGI();
-    return ugi.getUserName();
+    try {
+      UserGroupInformation ugi = getUGI();
+      return ugi.getUserName();
+    } catch (LoginException le) {
+      throw new IOException(le);
+    }
   }
 
   public static TServerSocket getServerSocket(String hiveHost, int portNum) throws TTransportException {
