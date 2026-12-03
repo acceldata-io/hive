@@ -31,7 +31,7 @@ import org.apache.curator.utils.CloseableUtils;
 import org.apache.curator.utils.PathUtils;
 import org.apache.curator.utils.ZKPaths;
 import org.apache.hadoop.hive.conf.HiveConf;
-import org.apache.hadoop.security.UserGroupInformation;
+import org.apache.hadoop.hive.registry.impl.ZookeeperUtils;
 import org.apache.hive.service.AbstractService;
 import org.apache.hive.service.ServiceException;
 import org.apache.hive.service.cli.operation.OperationManager;
@@ -61,11 +61,12 @@ import java.util.concurrent.TimeUnit;
 public class KillQueryZookeeperManager extends AbstractService {
 
   private static final Logger LOG = LoggerFactory.getLogger(KillQueryZookeeperManager.class);
+  private static final String SASL_LOGIN_CONTEXT_NAME = "KillQueryZooKeeperClient";
   public static final int MAX_WAIT_ON_CONFIRMATION_SECONDS = 30;
   public static final int MAX_WAIT_ON_KILL_SECONDS = 180;
 
   private CuratorFramework zooKeeperClient;
-  private String zkNameSpace;
+  private String zkPrincipal, zkKeytab, zkNameSpace;
   private final KillQueryImpl localKillQueryImpl;
   private final HiveServer2 hiveServer2;
   private HiveConf conf;
@@ -85,6 +86,8 @@ public class KillQueryZookeeperManager extends AbstractService {
     zkNameSpace = HiveConf.getVar(conf, HiveConf.ConfVars.HIVE_ZOOKEEPER_KILLQUERY_NAMESPACE);
     Preconditions.checkArgument(!StringUtils.isBlank(zkNameSpace),
         HiveConf.ConfVars.HIVE_ZOOKEEPER_KILLQUERY_NAMESPACE.varname + " cannot be null or empty");
+    this.zkPrincipal = HiveConf.getVar(conf, HiveConf.ConfVars.HIVE_SERVER2_KERBEROS_PRINCIPAL);
+    this.zkKeytab = HiveConf.getVar(conf, HiveConf.ConfVars.HIVE_SERVER2_KERBEROS_KEYTAB);
     this.zooKeeperClient = conf.getZKConfig().getNewZookeeperClient(getACLProviderForZKPath("/" + zkNameSpace));
     this.zooKeeperClient.getConnectionStateListenable().addListener(new ZkConnectionStateListener());
 
@@ -98,11 +101,11 @@ public class KillQueryZookeeperManager extends AbstractService {
       throw new ServiceException("Failed start zookeeperClient in KillQueryZookeeperManager");
     }
     try {
+      ZookeeperUtils.setupZookeeperAuth(this.getHiveConf(), SASL_LOGIN_CONTEXT_NAME, zkPrincipal, zkKeytab);
       zooKeeperClient.start();
       try {
         zooKeeperClient.create().creatingParentsIfNeeded().withMode(CreateMode.PERSISTENT).forPath("/" + zkNameSpace);
-        if (UserGroupInformation.isSecurityEnabled() &&
-            HiveConf.getBoolVar(conf, HiveConf.ConfVars.HIVE_ZOOKEEPER_USE_KERBEROS)) {
+        if (ZookeeperUtils.isKerberosEnabled(conf)) {
           zooKeeperClient.setACL().withACL(createSecureAcls()).forPath("/" + zkNameSpace);
         }
         LOG.info("Created the root namespace: " + zkNameSpace + " on ZooKeeper");
@@ -125,8 +128,7 @@ public class KillQueryZookeeperManager extends AbstractService {
   }
 
   private ACLProvider getACLProviderForZKPath(String zkPath) {
-    final boolean isSecure = UserGroupInformation.isSecurityEnabled() &&
-        HiveConf.getBoolVar(conf, HiveConf.ConfVars.HIVE_ZOOKEEPER_USE_KERBEROS);
+    final boolean isSecure = ZookeeperUtils.isKerberosEnabled(conf);
     return new ACLProvider() {
       @Override
       public List<ACL> getDefaultAcl() {
