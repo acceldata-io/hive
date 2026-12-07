@@ -248,7 +248,7 @@
     <spring.ldap.version>2.4.4</spring.ldap.version>
     <project.build.outputTimestamp>2026-08-24T20:20:53Z</project.build.outputTimestamp>
       <aircompressor.version>2.0.3</aircompressor.version>
-      <async-http-client.version>3.0.10</async-http-client.version>
+      <async-http-client.version>3.0.14</async-http-client.version>
   </properties>
   <repositories>
     <!-- This needs to be removed before checking in-->
@@ -318,7 +318,7 @@
       <dependency>
         <groupId>org.asynchttpclient</groupId>
         <artifactId>async-http-client</artifactId>
-        <version>3.0.10</version>
+        <version>${async-http-client.version}</version>
       </dependency>
 
       <!-- dependencies are always listed in sorted order by groupId, artifactId -->
