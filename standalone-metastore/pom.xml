@@ -97,7 +97,7 @@
     <dropwizard-metrics-hadoop-metrics2-reporter.version>0.1.2
     </dropwizard-metrics-hadoop-metrics2-reporter.version>
     <dropwizard.version>3.1.0</dropwizard.version>
-    <guava.version>31.1-jre</guava.version>
+    <guava.version>33.7.2-jre</guava.version>
     <hadoop.version>3.3.6.${odp.release.version}</hadoop.version>
     <hikaricp.version>4.0.3</hikaricp.version>
     <jackson.version>2.18.6</jackson.version>
