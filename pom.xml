@@ -178,6 +178,7 @@
     <jline-builtins.version>3.30.15</jline-builtins.version>
     <micrometer.version>1.15.12</micrometer.version>
     <commons-vfs2.version>2.10.0</commons-vfs2.version>
+    <commons-beanutils.version>1.11.0</commons-beanutils.version>
     <jms.version>2.0.2</jms.version>
     <joda.version>2.13.0</joda.version>
     <jodd.version>6.0.0</jodd.version>
@@ -1549,6 +1550,11 @@
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-vfs2</artifactId>
         <version>${commons-vfs2.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>commons-beanutils</groupId>
+        <artifactId>commons-beanutils</artifactId>
+        <version>${commons-beanutils.version}</version>
       </dependency>
       <dependency>
         <groupId>io.airlift</groupId>
