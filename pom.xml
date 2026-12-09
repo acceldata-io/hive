@@ -175,7 +175,7 @@
     <jersey.version>1.19.4</jersey.version>
     <jline.version>2.14.6</jline.version>
     <json-smart.version>2.5.2</json-smart.version>
-    <jline-builtins.version>3.30.15</jline-builtins.version>
+    <jline3.version>3.30.15</jline3.version>
     <micrometer.version>1.15.12</micrometer.version>
     <commons-vfs2.version>2.10.0</commons-vfs2.version>
     <commons-beanutils.version>1.11.0</commons-beanutils.version>
@@ -1529,12 +1529,12 @@
       <dependency>
         <groupId>org.jline</groupId>
         <artifactId>jline</artifactId>
-        <version>${jline-builtins.version}</version>
+        <version>${jline3.version}</version>
       </dependency>
       <dependency>
         <groupId>org.jline</groupId>
         <artifactId>jline-builtins</artifactId>
-        <version>${jline-builtins.version}</version>
+        <version>${jline3.version}</version>
       </dependency>
       <dependency>
         <groupId>io.micrometer</groupId>
