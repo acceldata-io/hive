@@ -28,7 +28,7 @@
         <format>tar.gz</format>
     </formats>
 
-    <baseDirectory>apache-hive-beeline-${project.version}</baseDirectory>
+    <baseDirectory>hive-beeline-${project.version}</baseDirectory>
 
     <dependencySets>
         <dependencySet>
