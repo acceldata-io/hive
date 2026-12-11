@@ -18,7 +18,7 @@ ARG BUILD_ENV
 
 FROM ubuntu as unarchive
 ONBUILD COPY hadoop-*.tar.gz /opt
-ONBUILD COPY apache-hive-*-bin.tar.gz /opt
+ONBUILD COPY hive-*-bin.tar.gz /opt
 ONBUILD COPY apache-tez-*-bin.tar.gz /opt
 
 FROM ubuntu as archive
@@ -40,7 +40,7 @@ ARG TEZ_VERSION
 ONBUILD RUN apt-get update && apt-get -y install wget
 ONBUILD RUN wget https://downloads.apache.org/tez/$TEZ_VERSION/apache-tez-$TEZ_VERSION-bin.tar.gz && \
  wget https://archive.apache.org/dist/hadoop/core/hadoop-$HADOOP_VERSION/hadoop-$HADOOP_VERSION.tar.gz
-ONBUILD COPY ./apache-hive-$HIVE_VERSION-bin.tar.gz /opt
+ONBUILD COPY ./hive-$HIVE_VERSION-bin.tar.gz /opt
 ONBUILD RUN mv /apache-tez-$TEZ_VERSION-bin.tar.gz /opt && \
  mv hadoop-$HADOOP_VERSION.tar.gz /opt
 
@@ -52,8 +52,8 @@ ARG TEZ_VERSION
 
 RUN tar -xzvf /opt/hadoop-$HADOOP_VERSION.tar.gz -C /opt/ && \
     rm -rf /opt/hadoop-$HADOOP_VERSION/share/doc/* && \
-    tar -xzvf /opt/apache-hive-$HIVE_VERSION-bin.tar.gz -C /opt/ && \
-    rm -rf /opt/apache-hive-$HIVE_VERSION-bin/jdbc/* && \
+    tar -xzvf /opt/hive-$HIVE_VERSION-bin.tar.gz -C /opt/ && \
+    rm -rf /opt/hive-$HIVE_VERSION-bin/jdbc/* && \
     tar -xzvf /opt/apache-tez-$TEZ_VERSION-bin.tar.gz -C /opt && \
     rm -rf /opt/apache-tez-$TEZ_VERSION-bin/share/*
 
@@ -63,7 +63,7 @@ ARG HADOOP_VERSION
 ARG HIVE_VERSION
 ARG TEZ_VERSION
 COPY --from=env /opt/hadoop-$HADOOP_VERSION /opt/hadoop
-COPY --from=env /opt/apache-hive-$HIVE_VERSION-bin /opt/hive
+COPY --from=env /opt/hive-$HIVE_VERSION-bin /opt/hive
 COPY --from=env /opt/apache-tez-$TEZ_VERSION-bin /opt/tez
 
 # Install dependencies

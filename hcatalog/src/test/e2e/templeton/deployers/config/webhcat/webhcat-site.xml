@@ -44,19 +44,19 @@
     </property>
     <property>
         <name>templeton.hive.archive</name>
-        <value>hdfs:///apps/templeton/apache-hive-${env.HIVE_VERSION}-bin.tar.gz</value>
+        <value>hdfs:///apps/templeton/hive-${env.HIVE_VERSION}-bin.tar.gz</value>
         <description>The path to the Hive archive.</description>
     </property>
 
     <property>
         <name>templeton.hive.path</name>
-        <value>apache-hive-${env.HIVE_VERSION}-bin.tar.gz/apache-hive-${env.HIVE_VERSION}-bin/bin/hive</value>
+        <value>hive-${env.HIVE_VERSION}-bin.tar.gz/hive-${env.HIVE_VERSION}-bin/bin/hive</value>
         <description>The path to the Hive executable.</description>
     </property>
 
     <property>
         <name>templeton.hive.home</name>
-        <value>apache-hive-${env.HIVE_VERSION}-bin.tar.gz/apache-hive-${env.HIVE_VERSION}-bin</value>
+        <value>hive-${env.HIVE_VERSION}-bin.tar.gz/hive-${env.HIVE_VERSION}-bin</value>
         <description>The path to the Hive home within the tar.  This is needed if 
             Hive is not installed on all nodes in the cluster and needs to be 
             shipped to the target node in the cluster to execute Pig job which uses 
@@ -69,7 +69,7 @@
     </property>
     <property>
         <name>templeton.hcat.home</name>
-        <value>apache-hive-${env.HIVE_VERSION}-bin.tar.gz/apache-hive-${env.HIVE_VERSION}-bin/hcatalog</value>
+        <value>hive-${env.HIVE_VERSION}-bin.tar.gz/hive-${env.HIVE_VERSION}-bin/hcatalog</value>
         <description>The path to the HCat home within the tar.  This is needed if
             Hive is not installed on all nodes in the cluster and needs to be
             shipped to the target node in the cluster to execute Pig job which uses
