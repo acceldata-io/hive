@@ -62,6 +62,7 @@ import org.apache.hadoop.hive.metastore.utils.MetaStoreUtils;
 import org.apache.hadoop.hive.metastore.utils.MetaStoreServerUtils;
 import org.apache.hadoop.hive.metastore.utils.MetastoreVersionInfo;
 import org.apache.hadoop.hive.metastore.utils.SecurityUtils;
+import org.apache.hadoop.hive.metastore.utils.TestTxnDbUtil;
 import org.apache.orc.impl.OrcAcidUtils;
 import org.datanucleus.api.jdo.JDOPersistenceManager;
 import org.datanucleus.api.jdo.JDOPersistenceManagerFactory;
@@ -1412,7 +1413,7 @@ public abstract class TestHiveMetaStore {
    */
   @Test
   public void testDropDatabaseCascadeDeletesManagedDirForLargeDb_nonAcid() throws Throwable {
-    assertManagedDirDeletedOnLargeCascade(0L, false);
+    assertManagedDirDeletedOnLargeCascade(0L);
   }
 
   /**
@@ -1421,7 +1422,7 @@ public abstract class TestHiveMetaStore {
    */
   @Test
   public void testDropDatabaseCascadeDeletesManagedDirForLargeDb_acidNonSoftDelete() throws Throwable {
-    assertManagedDirDeletedOnLargeCascade(42L, false);
+    assertManagedDirDeletedOnLargeCascade(42L);
   }
 
   /**
@@ -1434,7 +1435,7 @@ public abstract class TestHiveMetaStore {
   public void testDropDatabaseCascadeKeepsManagedDirForSoftDeleteTables() throws Throwable {
     // Dropping soft_delete tables fires AcidEventListener.onDropTable which queues a
     // DEFERRED_CLEANUP compaction; prime the TXN schema so that path has its tables.
-    org.apache.hadoop.hive.metastore.utils.TestTxnDbUtil.prepDb(conf);
+    TestTxnDbUtil.prepDb(conf);
     try {
       silentDropDatabase(TEST_DB1_NAME);
 
@@ -1478,11 +1479,11 @@ public abstract class TestHiveMetaStore {
       mgdFs.delete(mgdPath, true);
       silentDropDatabase(TEST_DB1_NAME);
     } finally {
-      org.apache.hadoop.hive.metastore.utils.TestTxnDbUtil.cleanDb(conf);
+      TestTxnDbUtil.cleanDb(conf);
     }
   }
 
-  private void assertManagedDirDeletedOnLargeCascade(long txnId, boolean softDelete) throws Throwable {
+  private void assertManagedDirDeletedOnLargeCascade(long txnId) throws Throwable {
     silentDropDatabase(TEST_DB1_NAME);
 
     String dbLocation = MetastoreConf.getVar(conf, ConfVars.WAREHOUSE_EXTERNAL) + "/testdb_cascade.db";
@@ -1516,7 +1517,7 @@ public abstract class TestHiveMetaStore {
     req.setIgnoreUnknownDb(false);
     req.setDeleteData(true);
     req.setCascade(true);
-    req.setSoftDelete(softDelete);
+    req.setSoftDelete(false);
     // Force the per-table block to run; setTxnId(0) also flips the thrift isSet bit, which was
     // the original trigger for the leak.
     req.setTxnId(txnId);
