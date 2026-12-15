@@ -583,7 +583,7 @@ public class HiveIcebergStorageHandler implements HiveStoragePredicateHandler, H
         Schema recordSchema = PartitionStatsHandler.schema(partitionType, TableUtil.formatVersion(table));
 
         CloseableIterable<PartitionStats> partitionStatsRecords = PartitionStatsHandler.readPartitionStatsFile(
-            schema, table.io().newInputFile(statsFile.path()));
+            recordSchema, table.io().newInputFile(statsFile.path()));
 
         try (Closeable toClose = partitionStatsRecords) {
           PartitionStats partitionStats = Iterables.tryFind(partitionStatsRecords, stats -> {
