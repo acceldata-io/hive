@@ -35,7 +35,7 @@
     <druid.jersey.version>1.19.3</druid.jersey.version>
     <druid.jetty.version>9.4.57.v20241219</druid.jetty.version>
     <druid.derby.version>10.11.1.1</druid.derby.version>
-    <druid.guava.version>31.1-jre</druid.guava.version>
+    <druid.guava.version>33.7.2-jre</druid.guava.version>
     <druid.guice.version>4.1.0.${odp.release.version}</druid.guice.version>
     <kafka.test.version>2.5.0</kafka.test.version>
     <druid.guice.version>4.1.0.${odp.release.version}</druid.guice.version>

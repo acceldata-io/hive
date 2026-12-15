@@ -44,7 +44,7 @@ fi
 #Root of project source tree
 current_dir=$( cd "$( dirname "${BASH_SOURCE[0]}" )"/../../../../.. && pwd )
 export PROJ_HOME=`dirname $current_dir`
-export HIVE_HOME=${PROJ_HOME}/packaging/target/apache-hive-${HIVE_VERSION}-bin/apache-hive-${HIVE_VERSION}-bin
+export HIVE_HOME=${PROJ_HOME}/packaging/target/hive-${HIVE_VERSION}-bin/hive-${HIVE_VERSION}-bin
 
 if [ -z ${HADOOP_HOME} ]; then
   export HADOOP_HOME=/Users/${USER}/dev/hwxhadoop/hadoop-dist/target/hadoop-${HADOOP_VERSION}

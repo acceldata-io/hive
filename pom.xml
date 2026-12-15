@@ -148,7 +148,7 @@
     <druid.version>29.0.1.${odp.release.version}</druid.version>
     <esri.version>2.2.4</esri.version>
     <flatbuffers.version>1.12.0</flatbuffers.version>
-    <guava.version>32.0.0-jre</guava.version>
+    <guava.version>33.7.2-jre</guava.version>
     <groovy.version>2.4.21</groovy.version>
     <h2database.version>2.2.220</h2database.version>
     <hadoop.version>3.3.6.${odp.release.version}</hadoop.version>
@@ -174,6 +174,11 @@
     <jetty.version>9.4.57.v20241219</jetty.version>
     <jersey.version>1.19.4</jersey.version>
     <jline.version>2.14.6</jline.version>
+    <json-smart.version>2.5.2</json-smart.version>
+    <jline3.version>3.30.15</jline3.version>
+    <micrometer.version>1.15.12</micrometer.version>
+    <commons-vfs2.version>2.10.0</commons-vfs2.version>
+    <commons-beanutils.version>1.11.0</commons-beanutils.version>
     <jms.version>2.0.2</jms.version>
     <joda.version>2.13.0</joda.version>
     <jodd.version>6.0.0</jodd.version>
@@ -220,7 +225,7 @@
     <tez.version>0.10.4.${odp.release.version}</tez.version>
     <super-csv.version>2.2.0</super-csv.version>
     <tempus-fugit.version>1.1</tempus-fugit.version>
-    <snappy.version>1.1.10.4</snappy.version>
+    <snappy.version>1.1.10.9</snappy.version>
     <jersey-wadl-doclet.version>4.0.0-M2</jersey-wadl-doclet.version>
     <jaxb-runtime.version>4.0.0-M2</jaxb-runtime.version>
     <velocity.version>2.3</velocity.version>
@@ -248,7 +253,7 @@
     <spring.ldap.version>2.4.4</spring.ldap.version>
     <project.build.outputTimestamp>2026-08-24T20:20:53Z</project.build.outputTimestamp>
       <aircompressor.version>2.0.3</aircompressor.version>
-      <async-http-client.version>3.0.10</async-http-client.version>
+      <async-http-client.version>3.0.14</async-http-client.version>
   </properties>
   <repositories>
     <!-- This needs to be removed before checking in-->
@@ -318,7 +323,7 @@
       <dependency>
         <groupId>org.asynchttpclient</groupId>
         <artifactId>async-http-client</artifactId>
-        <version>3.0.10</version>
+        <version>${async-http-client.version}</version>
       </dependency>
 
       <!-- dependencies are always listed in sorted order by groupId, artifactId -->
@@ -1516,6 +1521,41 @@
         <scope>runtime</scope>
       </dependency>
     
+      <dependency>
+        <groupId>net.minidev</groupId>
+        <artifactId>json-smart</artifactId>
+        <version>${json-smart.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.jline</groupId>
+        <artifactId>jline</artifactId>
+        <version>${jline3.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.jline</groupId>
+        <artifactId>jline-builtins</artifactId>
+        <version>${jline3.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>micrometer-commons</artifactId>
+        <version>${micrometer.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>micrometer-core</artifactId>
+        <version>${micrometer.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-vfs2</artifactId>
+        <version>${commons-vfs2.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>commons-beanutils</groupId>
+        <artifactId>commons-beanutils</artifactId>
+        <version>${commons-beanutils.version}</version>
+      </dependency>
       <dependency>
         <groupId>io.airlift</groupId>
         <artifactId>aircompressor</artifactId>

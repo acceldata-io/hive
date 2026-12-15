@@ -78,7 +78,7 @@ For example, the following command uses Hive 4.0.0, Hadoop `hadoop.version` and 
 ```shell
 ./build.sh -hive 4.0.0
 ```
-If the command does not specify the Hive version, it will use the local `apache-hive-${project.version}-bin.tar.gz`(will trigger a build if it doesn't exist),
+If the command does not specify the Hive version, it will use the local `hive-${project.version}-bin.tar.gz`(will trigger a build if it doesn't exist),
 together with Hadoop 3.1.0 and Tez 0.10.1 to build the image,
 ```shell
 ./build.sh -hadoop 3.1.0 -tez 0.10.1

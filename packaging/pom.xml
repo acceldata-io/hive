@@ -25,7 +25,7 @@
   <name>Hive Packaging</name>
   <properties>
     <hive.path.to.root>..</hive.path.to.root>
-    <hive.jdbc.driver.jar>apache-hive-${project.version}-jdbc.jar</hive.jdbc.driver.jar>
+    <hive.jdbc.driver.jar>hive-${project.version}-jdbc.jar</hive.jdbc.driver.jar>
   </properties>
   <profiles>
     <profile>
@@ -44,7 +44,7 @@
                   <goal>single</goal>
                 </goals>
                 <configuration>
-                  <finalName>apache-hive-${project.version}</finalName>
+                  <finalName>hive-${project.version}</finalName>
                   <descriptors>
                     <descriptor>src/main/assembly/bin.xml</descriptor>
                     <descriptor>src/main/assembly/src.xml</descriptor>
@@ -59,7 +59,7 @@
                   <goal>single</goal>
                 </goals>
                 <configuration>
-                  <finalName>apache-hive-beeline-${project.version}</finalName>
+                  <finalName>hive-beeline-${project.version}</finalName>
                   <appendAssemblyId>false</appendAssemblyId>
                   <descriptors>
                     <descriptor>src/main/assembly/beeline.xml</descriptor>
@@ -218,7 +218,7 @@
                   <deb>${project.build.directory}/hive_${project.version}.deb</deb>
                   <dataSet>
                     <data>
-                      <src>target/apache-hive-${project.version}-bin/apache-hive-${project.version}-bin</src>
+                      <src>target/hive-${project.version}-bin/hive-${project.version}-bin</src>
                       <type>directory</type>
                       <mapper>
                         <type>perm</type>
@@ -226,7 +226,7 @@
                       </mapper>
                     </data>
                     <data>
-                      <src>target/apache-hive-${project.version}-bin/apache-hive-${project.version}-bin/bin</src>
+                      <src>target/hive-${project.version}-bin/hive-${project.version}-bin/bin</src>
                       <type>directory</type>
                       <mapper>
                         <type>perm</type>

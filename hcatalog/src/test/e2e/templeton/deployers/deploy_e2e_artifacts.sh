@@ -42,7 +42,7 @@ ${HADOOP_HOME}/bin/hdfs dfs -put ${HADOOP_HOME}/share/hadoop/mapreduce/hadoop-ma
 ${HADOOP_HOME}/bin/hdfs dfs -put ${HADOOP_HOME}/share/hadoop/tools/lib/hadoop-streaming-${HADOOP_VERSION}.jar  /user/templeton/hadoop-streaming.jar
 
 #must match config/webhcat/webhcat-stie.xml
-${HADOOP_HOME}/bin/hdfs dfs -put ${PROJ_HOME}/packaging/target/apache-hive-${HIVE_VERSION}-bin.tar.gz /apps/templeton/apache-hive-${HIVE_VERSION}-bin.tar.gz
+${HADOOP_HOME}/bin/hdfs dfs -put ${PROJ_HOME}/packaging/target/hive-${HIVE_VERSION}-bin.tar.gz /apps/templeton/hive-${HIVE_VERSION}-bin.tar.gz
 # To run against Hadoop2 cluster, you have to build Pig tar yourself with 
 # "ant -Dforrest.home=$FORREST_HOME -Dhadoopversion=23 clean tar"
 ${HADOOP_HOME}/bin/hadoop fs -put ${PIG_TAR_PATH}/pig-${PIG_VERSION}.tar.gz /apps/templeton/pig-${PIG_VERSION}.tar.gz
