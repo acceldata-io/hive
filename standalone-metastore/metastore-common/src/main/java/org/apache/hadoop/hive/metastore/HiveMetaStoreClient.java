@@ -1867,7 +1867,12 @@ public class HiveMetaStoreClient implements IMetaStoreClient, AutoCloseable {
         if (req.isSetTxnId()) {
           context = new EnvironmentContext();
           context.putToProperties(hive_metastoreConstants.TXN_ID, String.valueOf(req.getTxnId()));
-          req.setDeleteManagedDir(false);
+          // Only defer managed-dir cleanup to the async ACID cleaner when this specific table is
+          // actually soft-delete; the request-wide flag can be true for lockless-read sessions even
+          // when the DB contains ordinary managed tables, and flipping it there would leak the dir.
+          if (isSoftDelete) {
+            req.setDeleteManagedDir(false);
+          }
         }
         DropTableRequest dropTableReq = new DropTableRequest(req.getName(), table.getTableName());
         dropTableReq.setDeleteData(req.isDeleteData() && !isSoftDelete);
