@@ -698,8 +698,12 @@ public class Hive {
     req.setDeleteData(desc.isDeleteData());
     req.setCascade(desc.isCasdade());
     req.setSoftDelete(isSoftDelete);
-    req.setTxnId(txnId);
-    
+    // setTxnId(0) still flips the thrift isSet bit, which the per-table cascade path on the
+    // client treats as "ACID drop"; only forward a real transaction id.
+    if (txnId > 0) {
+      req.setTxnId(txnId);
+    }
+
     try {
       getMSC().dropDatabase(req);
     } catch (NoSuchObjectException e) {
