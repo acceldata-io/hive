@@ -74,6 +74,19 @@ public class TestCombineHiveInputFormat {
     }
   }
 
+  @Test
+  public void testGetNonCombinablePathIndicesWithEmptyPaths() throws Exception {
+    // Regression test: CTAS ... WHERE 1=0 on Tez replaces the input with _dummy_table,
+    // producing zero input paths. getNonCombinablePathIndices must not blow up with
+    // Executors.newFixedThreadPool(0) -> IllegalArgumentException.
+    Configuration conf = new Configuration();
+    JobConf job = new JobConf(conf);
+    CombineHiveInputFormat combineInputFormat =
+        ReflectionUtils.newInstance(CombineHiveInputFormat.class, conf);
+    Set results = combineInputFormat.getNonCombinablePathIndices(job, new Path[0], 0);
+    assertEquals("Empty input should yield empty non-combinable indices", 0, results.size());
+  }
+
     public static class TestSkipCombineInputFormat extends FileInputFormat
         implements CombineHiveInputFormat.AvoidSplitCombination {
         @Override public RecordReader getRecordReader(InputSplit inputSplit, JobConf jobConf,
