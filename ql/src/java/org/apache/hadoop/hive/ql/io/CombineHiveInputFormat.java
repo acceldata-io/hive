@@ -23,6 +23,7 @@ import java.io.DataOutput;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -476,6 +477,12 @@ public class CombineHiveInputFormat<K extends WritableComparable, V extends Writ
       throws ExecutionException, InterruptedException {
     LOG.info("Total number of paths: " + paths.length +
         ", launching " + numThreads + " threads to check non-combinable ones.");
+    if (paths.length == 0 || numThreads == 0) {
+      // Nothing to check — e.g. CTAS ... WHERE 1=0 on Tez replaces the input with
+      // _dummy_table, producing zero input paths. Avoid Executors.newFixedThreadPool(0)
+      // IllegalArgumentException.
+      return Collections.emptySet();
+    }
     int numPathPerThread = (int) Math.ceil((double) paths.length / numThreads);
 
     ExecutorService executor = Executors.newFixedThreadPool(numThreads);
